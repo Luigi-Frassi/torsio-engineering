@@ -6,7 +6,8 @@
 # Run after mkguides.py: python3 tools/mkfits.py
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mkguides import STYLE, GEAR, L, SITE, TALLY, ROOT, num, KIND, KCLS
+from mkguides import STYLE, GEAR, L, SITE, TALLY, ROOT, num, KIND, KCLS, updated, updline
+UPD = updated('tools/mkfits.py', 'tools/fits-pages-data.js', 'modules/core/fits-core.js')
 
 FITS = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'fits-pages-data.js')], capture_output=True, text=True, check=True).stdout)
 
@@ -123,7 +124,8 @@ def fitpage(F, lang):
     other_basis = ('Shaft basis fits' if F['basis'] == 'hole' else 'Hole basis fits') if en else ('Accoppiamenti albero base' if F['basis'] == 'hole' else 'Accoppiamenti foro base')
     ob = next(G for G in FITS if G['basis'] != F['basis'])
     crumbs = [('Torsio', SITE + ('/' if en else '/it/')), ('ISO fits' if en else 'Accoppiamenti ISO', SITE + '/' + HUB[lang]), (fit, url)]
-    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, x in faq]},
+    ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'inLanguage': lang, 'dateModified': UPD.isoformat()},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, x in faq]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}]
     home, meth = ('/' if en else '/it/'), ('/metodo.html' if en else '/it/metodo.html')
     h = f'''<!DOCTYPE html>
@@ -171,6 +173,7 @@ def fitpage(F, lang):
       <p class="lead">{lead}</p>
       <div class="acts"><a class="btn go" href="{app}">{('Calculate ' + fit + ' on your diameter') if en else ('Calcola ' + fit + ' sul tuo diametro')} →</a></div>
       <p class="muted" style="margin-top:16px;font-size:15px">{t['free']}</p>
+      {updline(UPD, lang)}
     </header>
   </div>
   <section><div class="wrap"><h2>{'Example on 30 mm' if en else 'Esempio su 30 mm'}</h2>{extab}</div></section>

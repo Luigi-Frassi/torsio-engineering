@@ -1,0 +1,22 @@
+# Torsio Engineering
+
+> Torsio is a free calculator for the preliminary sizing of machine elements, with a PDF calculation report, for mechanical engineering students and designers. It runs in the browser, needs no sign-up, and follows the textbook method of university machine design courses (Goodman for shafts, Hertz and Lewis for gears, ISO 286 for fits, friction joints for bolts, FEM for 2D frames). Results are checked against 544 hand-worked exam cases. It is for preliminary sizing, not for final design: the next step is ISO 6336, DIN 743, VDI 2230, Eurocode 3 or the manufacturer's catalogue.
+
+Made by Luigi Frassi. Site in English and Italian (Italian pages under /it/).
+
+## Calculators
+- [Calculator](https://torsio.app/app.html): all modules: shafts, gears, timing belts, ISO fits, 2D frames and trusses (FEM), bolted joints, discs and shrink fits, epicyclic gear trains
+- [Shaft design](https://torsio.app/shaft-calculator/): bearing reactions, critical section, minimum diameter for fatigue (Goodman) and yield, worked exam example
+- [Gear calculator](https://torsio.app/gear-calculator/): spur and helical gears, module and face width with Hertz, Lewis bending check
+- [Bolted joint calculator](https://torsio.app/bolted-joint-calculator/): number of bolts, preload, tightening torque, external axial load
+- [2D frame and truss calculator](https://torsio.app/frame-truss-calculator/): reactions, N, V, M diagrams, deflection, lightest section with Euler buckling
+- [ISO fits calculator](https://torsio.app/iso-fits-calculator/): ISO 286 deviations, clearance and interference; one table per fit, e.g. [H7/g6](https://torsio.app/iso-fits/h7-g6/), [H7/k6](https://torsio.app/iso-fits/h7-k6/), [H7/p6](https://torsio.app/iso-fits/h7-p6/)
+
+## Reference
+- [Method and validation](https://torsio.app/metodo.html): formulas, sources, limits and the 544 test cases
+- [Common mistakes in machine design exercises](https://torsio.app/machine-design-calculation-mistakes/): slips found in 16 hand-worked solutions, what they change, how to catch them
+- [Sample calculation report (PDF)](https://torsio.app/samples/torsio-sample-report-en.pdf)
+- [Source code](https://github.com/Luigi-Frassi/torsio-engineering)
+
+## Italiano
+- [Home](https://torsio.app/it/), [Dimensionamento alberi](https://torsio.app/it/dimensionamento-albero/), [Calcolo ruote dentate](https://torsio.app/it/calcolo-ruote-dentate/), [Dimensionamento bulloni](https://torsio.app/it/calcolo-bulloni/), [Calcolo telai e tralicci](https://torsio.app/it/calcolo-telaio-traliccio/), [Tolleranze e accoppiamenti ISO](https://torsio.app/it/tolleranze-accoppiamenti-iso/), [Errori più comuni negli esercizi](https://torsio.app/it/errori-esercizi-costruzione-di-macchine/)

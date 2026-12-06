@@ -14,7 +14,7 @@ SITE = 'https://torsio.app'
 
 PAGES = {   # name: (english path, italian path, titles, descriptions)
   'index': ('/', '/it/', {'en': 'Torsio Engineering — preliminary sizing of machine elements', 'it': 'Torsio Engineering — dimensionamento di massima di organi di macchine'},
-            {'en': None, 'it': 'Alberi, ruote dentate, cinghie sincrone, accoppiamenti ISO, telai FEM, bulloni, dischi, tubi e calettamenti: dimensionamento di massima gratuito nel browser, con la relazione di calcolo in PDF e il disegno DXF per il CAD. Verificato su {N} casi svolti a mano.'}),
+            {'en': None, 'it': 'Torsio è un calcolatore gratuito per il dimensionamento di massima degli organi di macchine, con la relazione di calcolo in PDF, per studenti di ingegneria meccanica e progettisti. Alberi, ruote dentate, bulloni, telai FEM, accoppiamenti ISO e altro, nel browser, con il disegno DXF per il CAD. Verificato su {N} casi svolti a mano.'}),
   'metodo': ('/metodo.html', '/it/metodo.html', {'en': 'Method and validation — Torsio Engineering', 'it': 'Metodo e validazione — Torsio Engineering'},
              {'en': None, 'it': 'Metodi, formule, fonti e {N} casi di prova svolti a mano: cosa calcola Torsio e dove si ferma.'}),
   'novita': ('/novita.html', '/it/novita.html', {'en': "What's new — Torsio Engineering", 'it': 'Novità — Torsio Engineering'},
