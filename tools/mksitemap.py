@@ -9,7 +9,7 @@ STATIC = ['index.html', 'it/index.html', 'metodo.html', 'it/metodo.html', 'novit
           'privacy.html', 'it/privacy.html', 'app.html']
 GUIDES = ['shaft-calculator', 'bolted-joint-calculator', 'frame-truss-calculator', 'gear-calculator', 'iso-fits-calculator',
           'it/dimensionamento-albero', 'it/calcolo-bulloni', 'it/calcolo-telaio-traliccio', 'it/calcolo-ruote-dentate',
-          'it/tolleranze-accoppiamenti-iso']
+          'it/tolleranze-accoppiamenti-iso', 'machine-design-calculation-mistakes', 'it/errori-esercizi-costruzione-di-macchine']
 
 def files():
     out = list(STATIC) + [g + '/index.html' for g in GUIDES]

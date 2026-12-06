@@ -2,7 +2,7 @@
 
 # Torsio Engineering
 
-**Quick preliminary sizing of mechanical transmissions and fits: from the requirements to the first dimensions for your CAD.**
+**Torsio is a free calculator for the preliminary sizing of machine elements, with a PDF calculation report, for mechanical engineering students and designers.**
 
 *Free, ad-free, runs entirely in the browser.*
 

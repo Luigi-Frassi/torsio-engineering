@@ -788,10 +788,18 @@ with sync_playwright() as p:
     # links to the guide pages: section in the body of the home, link under the results in the calculator
     lp = new_page(); lp.goto(HOME + 'it/'); lp.wait_for_timeout(300)
     gh = lp.evaluate("[...document.querySelectorAll('.guides a')].map(a => a.getAttribute('href')).join(',')")
-    check('  home: sezione «Guide ai calcoli» con le 5 pagine guida italiane', gh == '/it/dimensionamento-albero/,/it/calcolo-ruote-dentate/,/it/calcolo-bulloni/,/it/calcolo-telaio-traliccio/,/it/tolleranze-accoppiamenti-iso/', gh)
+    check('  home: sezione «Guide ai calcoli» con le 5 pagine guida italiane', gh == '/it/dimensionamento-albero/,/it/calcolo-ruote-dentate/,/it/calcolo-bulloni/,/it/calcolo-telaio-traliccio/,/it/tolleranze-accoppiamenti-iso/,/it/errori-esercizi-costruzione-di-macchine/', gh)
     lp.goto(BASE + '?m=bolts&lang=en'); lp.wait_for_timeout(900)
     gl = lp.evaluate("(document.getElementById('guideLink_bolts') || {}).href || ''")
     check('  calcolatore: link alla guida del modulo (bulloni, inglese)', gl.endswith('/bolted-joint-calculator/'), gl)
+    lp.close()
+    # mistakes page, dates, llms.txt
+    lp = new_page(); lp.goto(HOME + 'it/errori-esercizi-costruzione-di-macchine/'); lp.wait_for_timeout(300)
+    er = lp.evaluate("[document.querySelectorAll('table.err tbody tr').length, document.querySelector('link[hreflang=en]').href.endsWith('/machine-design-calculation-mistakes/'), JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@type']]")
+    check('  pagina errori: 20 righe in 5 gruppi, coppia di lingue, Article', er == [20, True, 'Article'], str(er))
+    lp.goto(HOME + 'it/calcolo-bulloni/'); lp.wait_for_timeout(200)
+    check('  pagine guida: data di aggiornamento visibile', lp.evaluate("!!document.querySelector('.upd time[datetime]')"))
+    check('  llms.txt e home con la frase descrittiva', 'free calculator for the preliminary sizing' in open(REPO + '/llms.txt').read() and 'calcolatore gratuito per il dimensionamento di massima' in open(REPO + '/it/index.html').read())
     lp.close()
     # one page per ISO fit (tools/mkfits.py): 21 fits × 2 languages, numbers from the core, link to the calculator with the fit
     lp = new_page(); lp.goto(HOME + 'it/accoppiamenti/h7-s6/'); lp.wait_for_timeout(300)
@@ -804,7 +812,7 @@ with sync_playwright() as p:
     check('  il link della pagina apre il calcolatore su H7/s6', lp.evaluate("document.getElementById('fitType').value") == 'H7/s6')
     import glob as _g
     check('  42 pagine per accoppiamento, tutte nella sitemap', len(_g.glob(REPO + '/iso-fits/*/index.html')) == 21 and len(_g.glob(REPO + '/it/accoppiamenti/*/index.html')) == 21
-          and open(REPO + '/sitemap.xml').read().count('<lastmod>') == open(REPO + '/sitemap.xml').read().count('<url>') >= 61)
+          and open(REPO + '/sitemap.xml').read().count('<lastmod>') == open(REPO + '/sitemap.xml').read().count('<url>') >= 63)
     lp.close()
     # the example numbers on the gears page are the ones the demo gives
     gp = new_page(); gp.goto(BASE + '?demo=helical50kw&lang=it'); gp.wait_for_timeout(1200)

@@ -6,7 +6,7 @@
 # Each page: what the module calculates, the method with its formulas, a worked exam example with the numbers the
 # calculator gives (checked in tests/browser_test.py), what you get, limits, FAQ, links. Run from the repo root:
 #   python3 tools/mkguides.py
-import json, os, re, subprocess
+import json, os, re, subprocess, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://torsio.app'
@@ -40,6 +40,20 @@ STYLE += '''    .guide section { padding: 44px 0; }
     .guide h3 { margin: 30px 0 10px; font-size: 19px; }
     @media (max-width: 760px) { .others { grid-template-columns: 1fr; } .ex th { width: 50%; } }
 '''
+
+
+# Date shown on the page ("Updated on …"): the last commit of the files the page is made from, today if they have changes not yet committed
+MONTHS = {'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          'it': ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']}
+def updated(*files):
+    git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True).stdout.strip()
+    if git('status', '--porcelain', '--', *files): return datetime.date.today()
+    d = git('log', '-1', '--format=%cs', '--', *files)
+    return datetime.date.fromisoformat(d) if d else datetime.date.today()
+def datetxt(d, lang):
+    return f'{MONTHS[lang][d.month - 1]} {d.day}, {d.year}' if lang == 'en' else f'{d.day} {MONTHS[lang][d.month - 1]} {d.year}'
+def updline(d, lang):
+    return f'<p class="muted upd" style="margin-top:6px;font-size:14px">{"Updated on" if lang == "en" else "Aggiornato il"} <time datetime="{d.isoformat()}">{datetxt(d, lang)}</time></p>'
 
 def eq(tex): return f'<div class="eq" data-tex="{tex}"></div>'
 def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
@@ -383,7 +397,7 @@ def page(P, lang):
     if P.get('exlabel'): t = dict(t, example=P['exlabel'][lang])
     ld = [{'@context': 'https://schema.org', '@type': 'WebApplication', 'name': d['short'] + ' — Torsio Engineering', 'url': url,
            'applicationCategory': 'EngineeringApplication', 'operatingSystem': 'Any (web browser)', 'inLanguage': lang, 'description': d['desc'],
-           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'author': {'@type': 'Person', 'name': 'Luigi Frassi'}},
+           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'author': {'@type': 'Person', 'name': 'Luigi Frassi'}, 'dateModified': UPD.isoformat()},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq']]}]
     others = ''.join(f'<a href="/{Q[lang]["path"]}">{Q[lang]["short"]}<span>{Q[lang]["card"]}</span></a>' for Q in PAGES if Q is not P)
     others += f'<a href="{"/metodo.html" if lang == "en" else "/it/metodo.html"}">{t["method"]}<span>{"544 hand-worked test cases" if lang == "en" else "544 casi di prova svolti a mano"}</span></a>'
@@ -430,6 +444,7 @@ def page(P, lang):
       <p class="lead">{d['lead']}</p>
       <div class="acts"><a class="btn go" href="{app}">{t['open']} →</a><a class="btn plain" href="{demo}">{t['example']}</a></div>
       <p class="muted" style="margin-top:16px;font-size:15px">{t['free']}</p>
+      {updline(UPD, lang)}
     </header>
   </div>
   <section><div class="wrap"><h2>{t['what']}</h2>{ul(d['what'])}</div></section>
@@ -463,6 +478,8 @@ def page(P, lang):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(h)
     return d['path']
+
+UPD = updated('tools/mkguides.py')
 
 if __name__ == '__main__':
     made = [page(P, lang) for P in PAGES for lang in ('en', 'it')]
