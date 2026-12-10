@@ -811,8 +811,9 @@ with sync_playwright() as p:
     lp.goto(HOME + 'app.html?m=fits&fitType=H7%2Fs6&nominalDiameter=30&lang=it'); lp.wait_for_timeout(900)
     check('  il link della pagina apre il calcolatore su H7/s6', lp.evaluate("document.getElementById('fitType').value") == 'H7/s6')
     import glob as _g
-    check('  42 pagine per accoppiamento, tutte nella sitemap', len(_g.glob(REPO + '/iso-fits/*/index.html')) == 21 and len(_g.glob(REPO + '/it/accoppiamenti/*/index.html')) == 21
-          and open(REPO + '/sitemap.xml').read().count('<lastmod>') == open(REPO + '/sitemap.xml').read().count('<url>') >= 63)
+    sm = open(REPO + '/sitemap.xml').read()
+    check('  42 pagine per accoppiamento; sitemap ridotta (22 pagine, tutte con lastmod, H7/g6 IT dentro, app.html fuori)', len(_g.glob(REPO + '/iso-fits/*/index.html')) == 21 and len(_g.glob(REPO + '/it/accoppiamenti/*/index.html')) == 21
+          and sm.count('<url>') == sm.count('<lastmod>') == 22 and '/it/accoppiamenti/h7-g6/' in sm and 'app.html' not in sm)
     lp.close()
     # the example numbers on the gears page are the ones the demo gives
     gp = new_page(); gp.goto(BASE + '?demo=helical50kw&lang=it'); gp.wait_for_timeout(1200)

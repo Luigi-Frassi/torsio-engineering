@@ -2,20 +2,19 @@
 # Writes sitemap.xml with every public page and its <lastmod> (date of the last commit that changed the page;
 # today if it has changes not yet committed). Google ignores changefreq and priority, but uses lastmod.
 # Run last, after mklang.py, mkguides.py and mkfits.py: python3 tools/mksitemap.py
-import os, subprocess, datetime, glob
+import os, subprocess, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://torsio.app'
-STATIC = ['index.html', 'it/index.html', 'metodo.html', 'it/metodo.html', 'novita.html', 'it/novita.html',
-          'privacy.html', 'it/privacy.html', 'app.html']
+# Only the pages we want Google to look at first (10/12/2026: the domain has little trust and Google leaves most
+# pages "discovered, not indexed"; a short sitemap concentrates the crawl). The other pages stay online and linked.
+STATIC = ['index.html', 'it/index.html', 'metodo.html', 'it/metodo.html']
 GUIDES = ['shaft-calculator', 'bolted-joint-calculator', 'frame-truss-calculator', 'gear-calculator', 'iso-fits-calculator',
           'it/dimensionamento-albero', 'it/calcolo-bulloni', 'it/calcolo-telaio-traliccio', 'it/calcolo-ruote-dentate',
           'it/tolleranze-accoppiamenti-iso', 'machine-design-calculation-mistakes', 'it/errori-esercizi-costruzione-di-macchine']
+FITS_IT = ['h7-g6', 'h7-h6', 'h7-k6', 'h7-p6', 'h7-f7', 'h7-s6']   # the most searched fits, Italian pages only
 
 def files():
-    out = list(STATIC) + [g + '/index.html' for g in GUIDES]
-    for d in ('iso-fits', 'it/accoppiamenti'):
-        out += sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, d, '*', 'index.html')))
-    return out
+    return list(STATIC) + [g + '/index.html' for g in GUIDES] + [f'it/accoppiamenti/{f}/index.html' for f in FITS_IT]
 
 def url(f):
     if f == 'index.html': return SITE + '/'
