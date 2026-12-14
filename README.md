@@ -6,7 +6,7 @@
 
 *Free, ad-free, runs entirely in the browser.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-lightgrey.svg)](#-license)
 [![Pure Vanilla JS](https://img.shields.io/badge/Stack-Vanilla%20JS%20%7C%20HTML5-F7DF1E.svg?logo=javascript&logoColor=black)]()
 [![Tailwind CSS](https://img.shields.io/badge/CSS-Tailwind%203.x-38B2AC.svg?logo=tailwind-css&logoColor=white)]()
 [![Privacy](https://img.shields.io/badge/Privacy-Cookie--free%20analytics-10B981.svg)](#-privacy)
@@ -248,4 +248,8 @@ Then visit `http://localhost:8000` in your web browser.
 
 ## 📄 License
 
-This project is open-source and distributed under the [MIT License](https://opensource.org/licenses/MIT).
+Copyright © 2026 Luigi Frassi. All rights reserved.
+
+The source code is published so that the method can be inspected, but it is **not open source**: no licence is granted to copy, modify, redistribute or use it in other products without written permission. Torsio itself is free to use at [torsio.app](https://torsio.app/).
+
+Third-party components keep their own licences: KaTeX and html2canvas (MIT), Tailwind CSS (MIT), Archivo and IBM Plex Mono fonts (SIL Open Font License 1.1).
