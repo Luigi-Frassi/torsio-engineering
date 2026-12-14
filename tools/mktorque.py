@@ -22,7 +22,7 @@ T = {
                 'These are maximum values with no safety factor: with a torque wrench the real preload can be as low as F<sub>M</sub>/α<sub>A</sub> (α<sub>A</sub> ≈ 1.6–2).',
             note='Preload at another value: M<sub>A</sub> scales with F<sub>M</sub> in the same row. Not for stainless steel, reduced-head or flanged bolts, studs or fine threads.',
             src='Computed by Torsio Engineering with the VDI 2230 formulas. Checked cell by cell against the Bossard tables F.053–F.054 (407 values: largest gap 1 %, 2 % on M4 where the catalogue prints one decimal; one misprint in the catalogue, M4 10.9 µ 0.12). '
-                'Torsio\'s bolted joint calculator uses the textbook method of the course, so its torque differs.',
+                'Torsio\'s bolted joint calculator uses the textbook method: same torque within 2 % for the same preload, but the preload is sized for the joint.',
             page='Page', of='of', upd='Updated', hint='Calculator, preload and number of bolts:'),
  'it': dict(title='Tabella delle coppie di serraggio', p1='Coppia di serraggio massima M<sub>A</sub> [N·m]', p2='Precarico massimo di montaggio F<sub>M</sub> [kN]',
             size='Filetto', pitch='P [mm]', area='A<sub>s</sub> [mm²]', mu='Attrito µ<sub>K</sub> = µ<sub>G</sub> =', cls='classe',
@@ -32,7 +32,7 @@ T = {
                 'Sono valori massimi senza coefficiente di sicurezza: con una chiave dinamometrica il precarico reale può scendere fino a F<sub>M</sub>/α<sub>A</sub> (α<sub>A</sub> ≈ 1,6–2).',
             note='Per un precarico diverso, M<sub>A</sub> è proporzionale a F<sub>M</sub> sulla stessa riga. Non vale per viti inox, a testa ribassata o flangiate, prigionieri e passo fine.',
             src='Calcolata da Torsio Engineering con le formule della VDI 2230. Confrontata cella per cella con le tabelle Bossard F.053–F.054 (407 valori: scarto massimo 1 %, 2 % sull\'M4 dove il catalogo stampa un decimale; un refuso nel catalogo, M4 10.9 µ 0,12). '
-                'Il calcolatore dei bulloni di Torsio usa il metodo del corso, quindi la sua coppia è diversa.',
+                'Il calcolatore dei bulloni di Torsio usa il metodo del corso: a parità di precarico la coppia coincide entro il 2 %, ma il precarico è dimensionato sul giunto.',
             page='Pagina', of='di', upd='Aggiornata il', hint='Calcolatore, precarico e numero di viti:')}
 
 def fmt(v, lang):
