@@ -16,12 +16,12 @@ T = {
  'en': dict(title='ISO 286 fits chart', holes='Hole tolerance classes', shafts='Shaft tolerance classes', size='Size [mm]',
             over='over', upto='to', unit='Upper / lower deviation in µm (1 µm = 0.001 mm), ISO 286-2, sizes from 1 to 500 mm. Holes in capitals, shafts in lower case.',
             hint='Most used: hole basis H7 with g6 (running), h6 (sliding), k6 (keyed hub), p6 (press fit). Any other class, size or fit:',
-            src='Computed by Torsio Engineering with the same code as the calculator, checked by 904 automated tests against ISO 286 values. For critical parts check against the standard.',
+            src='Computed by Torsio Engineering with the same code as the calculator. Checked cell by cell against an independent printed table (JIS B 0401, same values as ISO 286-2: 1,226 values, all equal). For critical parts check against the standard.',
             page='Page', of='of', upd='Updated'),
  'it': dict(title='Tabella ISO 286 degli accoppiamenti', holes='Classi di tolleranza dei fori', shafts='Classi di tolleranza degli alberi', size='Diametro [mm]',
             over='oltre', upto='a', unit='Scostamento superiore / inferiore in µm (1 µm = 0,001 mm), ISO 286-2, diametri da 1 a 500 mm. Fori in maiuscolo, alberi in minuscolo.',
             hint='I più usati: foro base H7 con g6 (rotante), h6 (scorrevole), k6 (mozzo con linguetta), p6 (forzato). Per qualsiasi altra classe, diametro o accoppiamento:',
-            src='Calcolata da Torsio Engineering con lo stesso codice del calcolatore, controllato da 904 test automatici sui valori della ISO 286. Per i pezzi critici verifica sulla norma.',
+            src='Calcolata da Torsio Engineering con lo stesso codice del calcolatore. Confrontata cella per cella con una tabella stampata indipendente (JIS B 0401, stessi valori della ISO 286-2: 1226 valori, tutti uguali). Per i pezzi critici verifica sulla norma.',
             page='Pagina', of='di', upd='Aggiornata il')}
 LINK = {'en': 'torsio.app/iso-fits-calculator', 'it': 'torsio.app/it/tolleranze-accoppiamenti-iso'}
 MARK = {'H7', 'h6'}   # columns shaded
