@@ -1,0 +1,8 @@
+{
+  "headers": [
+    {
+      "source": "/samples/(.*)\\.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}

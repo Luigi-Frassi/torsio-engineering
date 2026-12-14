@@ -16,6 +16,7 @@ Made by Luigi Frassi. Site in English and Italian (Italian pages under /it/).
 - [Method and validation](https://torsio.app/metodo.html): formulas, sources, limits and the 544 test cases
 - [Common mistakes in machine design exercises](https://torsio.app/machine-design-calculation-mistakes/): slips found in 16 hand-worked solutions, what they change, how to catch them
 - [Sample calculation report (PDF)](https://torsio.app/samples/torsio-sample-report-en.pdf)
+- [Printable ISO 286 fits chart (PDF, A4)](https://torsio.app/samples/iso-286-fits-chart-en.pdf): upper and lower deviations of 23 hole classes (C11 to S7) and 21 shaft classes (c11 to s6) on every range from 1 to 500 mm; Italian version: [tabella ISO 286 (PDF)](https://torsio.app/samples/iso-286-fits-chart-it.pdf)
 - [Source code](https://github.com/Luigi-Frassi/torsio-engineering)
 
 ## Italiano

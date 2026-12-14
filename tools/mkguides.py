@@ -38,6 +38,7 @@ STYLE += '''    .guide section { padding: 44px 0; }
     .iso td.k { text-align: left; } .iso tr.r td, .iso tr.r th { background: #eef3f9; } .scroll { overflow-x: auto; }
     .iso .c { color: var(--blue); } .iso .t { color: #8a6408; } .iso .i { color: #b42318; }
     .guide h3 { margin: 30px 0 10px; font-size: 19px; }
+    .chart { margin-top: 26px; max-width: 46rem; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--signal); padding: 4px 20px 20px; } .chart h3 { margin-top: 18px; } .chart p { margin: 0 0 14px; }
     @media (max-width: 760px) { .others { grid-template-columns: 1fr; } .ex th { width: 50%; } }
 '''
 
@@ -274,13 +275,24 @@ def fit_index(lang):   # links to the one-page-per-fit tables (tools/mkfits.py)
         return f'<h3>Full table of each fit, 1 to 500 mm</h3><p>Hole basis: {links(FIT_LIST[0])}</p><p>Shaft basis: {links(FIT_LIST[1])}</p>'
     return f'<h3>Tabella completa di ogni accoppiamento, da 1 a 500 mm</h3><p>Foro base: {links(FIT_LIST[0])}</p><p>Albero base: {links(FIT_LIST[1])}</p>'
 
+def chart_box(lang):   # printable chart made by tools/mkchart.py (samples/iso-286-fits-chart-<lang>.pdf)
+    f = f'/samples/iso-286-fits-chart-{lang}.pdf'
+    ev = f"window.va&&window.va('pageview',{{route:'/download/iso-chart-{lang}',path:'/download/iso-chart-{lang}'}})"
+    if lang == 'en':
+        return (f'<div class="chart"><h3>Printable ISO 286 chart (PDF)</h3><p>The deviations of 23 hole classes (C11 to S7) and 21 shaft classes (c11 to s6) '
+                f'on every range from 1 to 500 mm, on two A4 landscape pages, for the desk or the workshop wall. Same numbers as the calculator.</p>'
+                f'<a class="btn plain" href="{f}" download onclick="{ev}">Download the chart (PDF, A4) ↓</a></div>')
+    return (f'<div class="chart"><h3>Tabella ISO 286 da stampare (PDF)</h3><p>Gli scostamenti di 23 classi di fori (da C11 a S7) e 21 di alberi (da c11 a s6) '
+            f'su tutti gli scaglioni da 1 a 500 mm, su due pagine A4 orizzontali, da tenere sulla scrivania o in officina. Stessi numeri del calcolatore.</p>'
+            f'<a class="btn plain" href="{f}" download onclick="{ev}">Scarica la tabella (PDF, A4) ↓</a></div>')
+
 def fits_extra(lang):
     if lang == 'en':
         return ('<section><div class="wrap"><h2>ISO fit tables</h2><h3>Common fits at 30 mm</h3>' + fits_at30(lang) +
-                '<h3>Deviations by diameter range</h3>' + fits_devs(lang) + fit_index(lang) +
+                '<h3>Deviations by diameter range</h3>' + fits_devs(lang) + chart_box(lang) + fit_index(lang) +
                 '<p class="muted" style="margin-top:14px">For any other size, letter or grade (IT5–IT11, holes C–S, shafts c–s, up to 500 mm) open the calculator: it also gives the drawing callout and works backwards from the clearance you want.</p></div></section>')
     return ('<section><div class="wrap"><h2>Tabelle ISO degli accoppiamenti</h2><h3>Accoppiamenti più usati su 30 mm</h3>' + fits_at30(lang) +
-            '<h3>Scostamenti per scaglione di diametro</h3>' + fits_devs(lang) + fit_index(lang) +
+            '<h3>Scostamenti per scaglione di diametro</h3>' + fits_devs(lang) + chart_box(lang) + fit_index(lang) +
             '<p class="muted" style="margin-top:14px">Per qualsiasi altro diametro, lettera o grado (IT5–IT11, fori C–S, alberi c–s, fino a 500 mm) apri il calcolatore: dà anche la quota da disegno e funziona al contrario, dal gioco che vuoi all\'accoppiamento.</p></div></section>')
 
 PAGES += [
