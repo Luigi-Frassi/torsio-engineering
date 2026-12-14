@@ -153,6 +153,7 @@ function holeDeviations(step, letter, grade) {
     const ei = shaftFundamental(step, l, l === 'k' ? 6 : grade);   // K: the k value for IT4–IT7
     if (grade <= 8) ES = -ei + isoDelta(step, grade);
     else ES = l === 'n' ? 0 : (l === 'k' ? 0 : -ei);
+    if (l === 'm' && grade === 6 && step.min === 250) ES = -9;   // exception of ISO 286-2: M6 over 250 up to 315 (−9/−41, not −11/−43)
   } else {
     const ei = shaftFundamental(step, l, grade);
     ES = grade <= 7 ? -ei + isoDelta(step, grade) : -ei;
