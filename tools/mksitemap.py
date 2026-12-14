@@ -23,7 +23,8 @@ def url(f):
 def lastmod(f):
     git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True).stdout.strip()
     if git('status', '--porcelain', '--', f): return datetime.date.today().isoformat()
-    return git('log', '-1', '--format=%cs', '--', f) or datetime.date.today().isoformat()
+    # Cosmetic commits (logo, styles) do not count as a change of content: message starting with "Logo:" or holding [no-lastmod]
+    return git('log', '-1', '--format=%cs', '--invert-grep', '--grep=^Logo:', '--grep=\\[no-lastmod\\]', '--', f) or datetime.date.today().isoformat()
 
 if __name__ == '__main__':
     fs = files()

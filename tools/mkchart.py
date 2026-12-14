@@ -91,9 +91,9 @@ def html(lang):
 <link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>{CSS}</style></head>
 <body>{sheet("hole", lang, 1)}{sheet("shaft", lang, 2)}</body></html>'''
 
-def main():
+def render_pdfs(jobs):
+    """jobs: list of (html, output path relative to ROOT). Served from the repo root for the fonts; temp pages deleted."""
     from playwright.sync_api import sync_playwright
-    tmp = tempfile.mkdtemp()
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     handler.log_message = lambda *a: None
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
@@ -101,21 +101,20 @@ def main():
     port = srv.server_address[1]
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page()
-        for lang in ('en', 'it'):
-            name = f'_chart-{lang}.html'
-            src = os.path.join(ROOT, name)          # served from the repo root for the fonts, deleted right after
-            open(src, 'w').write(html(lang))
+        for i, (page_html, out) in enumerate(jobs):
+            name = f'_chart-{i}.html'; src = os.path.join(ROOT, name)
+            open(src, 'w').write(page_html)
             try:
                 pg.goto(f'http://127.0.0.1:{port}/{name}'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(200)
-                pg.pdf(path=os.path.join(ROOT, OUT[lang]), prefer_css_page_size=True, print_background=True)
-                if '--png' in sys.argv:
-                    pg.set_viewport_size({'width': 1123, 'height': 794 * 2}); pg.screenshot(path=os.path.join(tmp, f'chart-{lang}.png'), full_page=True)
+                pg.pdf(path=os.path.join(ROOT, out), prefer_css_page_size=True, print_background=True)
             finally:
                 os.remove(src)
-            print(OUT[lang])
+            print(out)
         b.close()
     srv.shutdown()
-    if '--png' in sys.argv: print(tmp)
+
+def main():
+    render_pdfs([(html(lang), OUT[lang]) for lang in ('en', 'it')])
 
 if __name__ == '__main__':
     main()

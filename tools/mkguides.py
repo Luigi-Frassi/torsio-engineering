@@ -85,6 +85,21 @@ GOT = {
         'Risultati da passare, solo quando lo chiedi tu, al modulo successivo (per esempio ruote → albero → bulloni).'],
 }
 
+def torque_box(lang):   # printable chart made by tools/mktorque.py (samples/tightening-torque-chart-<lang>.pdf)
+    f = f'/samples/tightening-torque-chart-{lang}.pdf'
+    ev = f"window.va&&window.va('pageview',{{route:'/download/torque-chart-{lang}',path:'/download/torque-chart-{lang}'}})"
+    if lang == 'en':
+        return (f'<section><div class="wrap"><div class="chart" style="margin-top:0"><h3>Printable tightening torque chart (PDF)</h3>'
+                f'<p>Maximum tightening torque and assembly preload of metric coarse-thread bolts from M4 to M39, classes 8.8, 10.9 and 12.9, '
+                f'friction 0.08 to 0.14, on two A4 landscape pages. Computed with VDI 2230 like the fastener catalogues and checked against the Bossard tables.</p>'
+                f'<p class="muted" style="font-size:15px">The calculator on this page uses the textbook method of machine design courses, so its tightening torque is not the same as the chart.</p>'
+                f'<a class="btn plain" href="{f}" download onclick="{ev}">Download the chart (PDF, A4) ↓</a></div></div></section>')
+    return (f'<section><div class="wrap"><div class="chart" style="margin-top:0"><h3>Tabella delle coppie di serraggio da stampare (PDF)</h3>'
+            f'<p>Coppia di serraggio massima e precarico di montaggio delle viti metriche a passo grosso da M4 a M39, classi 8.8, 10.9 e 12.9, '
+            f'attrito da 0,08 a 0,14, su due pagine A4 orizzontali. Calcolata con la VDI 2230 come nei cataloghi dei produttori e confrontata con le tabelle Bossard.</p>'
+            f'<p class="muted" style="font-size:15px">Il calcolatore di questa pagina usa il metodo dei corsi di Costruzione di Macchine, quindi la sua coppia di serraggio non coincide con la tabella.</p>'
+            f'<a class="btn plain" href="{f}" download onclick="{ev}">Scarica la tabella (PDF, A4) ↓</a></div></div></section>')
+
 PAGES = [
  # ------------------------------------------------------------ shafts
  dict(key='shafts', mod='shafts', demo='shaftExam',
@@ -135,7 +150,7 @@ PAGES = [
         ('Posso verificare un albero esistente invece di dimensionarlo?','Sì: il passo 3 verifica un diametro dato e restituisce i coefficienti di sicurezza a fatica e a snervamento, anche su più sezioni insieme.'),
         ('È gratuito?','Sì, gratuito e senza registrazione. Tutto gira nel tuo browser.')])),
  # ------------------------------------------------------------ bolts
- dict(key='bolts', mod='bolts', demo='boltsExam',
+ dict(key='bolts', mod='bolts', demo='boltsExam', extra=torque_box,
   en=dict(path='bolted-joint-calculator/', title='Bolted joint calculator: number of bolts, preload and tightening torque',
    short='Bolted joint calculator', card='Bolts, preload, tightening torque',
    desc='Free bolted joint calculator: number of bolts for a friction joint or flange coupling, preload, tightening torque with thread and under-head friction, external axial load, joint separation and power screws, with PDF report.',
