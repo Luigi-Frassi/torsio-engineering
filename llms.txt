@@ -17,6 +17,7 @@ Made by Luigi Frassi. Site in English and Italian (Italian pages under /it/).
 - [Common mistakes in machine design exercises](https://torsio.app/machine-design-calculation-mistakes/): slips found in 16 hand-worked solutions, what they change, how to catch them
 - [Sample calculation report (PDF)](https://torsio.app/samples/torsio-sample-report-en.pdf)
 - [Printable ISO 286 fits chart (PDF, A4)](https://torsio.app/samples/iso-286-fits-chart-en.pdf): upper and lower deviations of 23 hole classes (C11 to S7) and 21 shaft classes (c11 to s6) on every range from 1 to 500 mm; Italian version: [tabella ISO 286 (PDF)](https://torsio.app/samples/iso-286-fits-chart-it.pdf)
+- [Printable tightening torque chart (PDF, A4)](https://torsio.app/samples/tightening-torque-chart-en.pdf): maximum tightening torque and assembly preload by VDI 2230 for metric coarse-thread bolts M4 to M39, classes 8.8, 10.9, 12.9, friction 0.08 to 0.14, checked against the Bossard tables; Italian version: [tabella delle coppie di serraggio (PDF)](https://torsio.app/samples/tightening-torque-chart-it.pdf)
 - [Source code](https://github.com/Luigi-Frassi/torsio-engineering)
 
 ## Italiano
