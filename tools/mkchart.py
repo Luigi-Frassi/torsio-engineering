@@ -63,7 +63,7 @@ header { display: flex; justify-content: space-between; align-items: flex-end; b
 .brand { display: flex; align-items: center; gap: 2mm; }
 .brand img { width: 7mm; height: 7mm; }
 .wm { font-weight: 800; font-size: 15pt; letter-spacing: -0.01em; display: inline-flex; align-items: center; }
-.wm .gear-o { width: 0.62em; height: 0.62em; margin: 0 0.02em; }
+.wm .gear-o { width: 0.62em; height: 0.62em; margin: 0 0.015em 0 0.05em; position: relative; top: 0.01em; }
 .eng { color: #5b5750; font-size: 10pt; margin-left: 0.5mm; }
 .ttl { text-align: right; }
 h1 { font-size: 15pt; margin: 0; font-weight: 800; font-stretch: 92%; }
