@@ -20,7 +20,7 @@
 
 ## 📌 Overview
 
-**Torsio Engineering** (formerly MechCalc) is an open-source web application for **preliminary sizing** (*dimensionamento di massima*). It is meant for whoever has to design a gear pair, a belt drive or a shaft-hub fit from scratch and does not know where to start: enter the requirements (power, speed, ratio, center distance, diameter) and get first-attempt dimensions — module and number of teeth, face width, pitch diameters, belt length, tolerance limits — ready to be drawn in CAD and then refined.
+**Torsio Engineering** (formerly MechCalc) is a free web application for **preliminary sizing** (*dimensionamento di massima*). It is meant for whoever has to design a gear pair, a belt drive or a shaft-hub fit from scratch and does not know where to start: enter the requirements (power, speed, ratio, center distance, diameter) and get first-attempt dimensions — module and number of teeth, face width, pitch diameters, belt length, tolerance limits — ready to be drawn in CAD and then refined.
 
 It automates the repetitive, iterative hand calculations of machine design, shows the geometry with live SVG sketches and includes 1-click demo presets.
 
