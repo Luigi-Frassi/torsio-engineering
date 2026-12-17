@@ -805,12 +805,14 @@ with sync_playwright() as p:
     lp = new_page(); lp.goto(HOME + 'it/accoppiamenti/h7-s6/'); lp.wait_for_timeout(300)
     fp = lp.evaluate("""() => { const rows = [...document.querySelectorAll('table.iso tbody tr')];
       const r = rows.find(tr => tr.cells[0].textContent === 'oltre 50 fino a 65');
-      return [rows.length, r ? [...r.querySelectorAll('td')].map(td => td.textContent).join('|') : '', document.querySelector('link[hreflang=en]').href.endsWith('/iso-fits/h7-s6/'),
+      return [rows.length, r ? [...r.querySelectorAll('td')].map(td => td.textContent).join('|') : '', document.querySelector('a[hreflang=en]').href.endsWith('/iso-fits/h7-s6/'),
               document.querySelector('.page-head .btn.go').getAttribute('href')]; }""")
     check('  pagina H7/s6: 23 scaglioni, 50–65 mm = H7 +30/0, s6 +72/+53, gioco −23/−72, link al calcolatore con H7/s6', fp == [23, '+30 / 0|+72 / +53|−23|−72|interferenza', True, '/app.html?m=fits&fitType=H7%2Fs6&nominalDiameter=30&lang=it'], str(fp))
     lp.goto(HOME + 'app.html?m=fits&fitType=H7%2Fs6&nominalDiameter=30&lang=it'); lp.wait_for_timeout(900)
     check('  il link della pagina apre il calcolatore su H7/s6', lp.evaluate("document.getElementById('fitType').value") == 'H7/s6')
     import glob as _g
+    nidx = [f for f in _g.glob(REPO + '/iso-fits/*/index.html') + _g.glob(REPO + '/it/accoppiamenti/*/index.html') if 'name="robots" content="noindex' in open(f).read()]
+    check('  pagine accoppiamenti: 36 con noindex, le 6 italiane della sitemap indicizzabili e senza hreflang', len(nidx) == 36 and not any('/it/accoppiamenti/h7-g6/' in f for f in nidx) and 'hreflang="x-default"' not in open(REPO + '/it/accoppiamenti/h7-g6/index.html').read(), str(len(nidx)))
     sm = open(REPO + '/sitemap.xml').read()
     check('  42 pagine per accoppiamento; sitemap ridotta (22 pagine, tutte con lastmod, H7/g6 IT dentro, app.html fuori)', len(_g.glob(REPO + '/iso-fits/*/index.html')) == 21 and len(_g.glob(REPO + '/it/accoppiamenti/*/index.html')) == 21
           and sm.count('<url>') == sm.count('<lastmod>') == 22 and '/it/accoppiamenti/h7-g6/' in sm and 'app.html' not in sm)

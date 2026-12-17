@@ -58,11 +58,19 @@ def rng(r, lang):
     over, upto = ('over', 'up to') if lang == 'en' else ('oltre', 'fino a')
     return f'{upto} {r["max"]}' if r['min'] == 0 else f'{over} {r["min"]} {upto} {r["max"]}'
 
+# 17/12/2026: Google keeps the young domain mostly out of its index ("crawled, currently not indexed"), and 42 pages
+# from one template weigh on how it judges the whole site. Only the six most searched fits, in Italian, stay indexable
+# (the same six as in the sitemap); the others stay online and linked, with noindex and no hreflang (an hreflang pair
+# with a noindex page is an error). Put pages back in INDEXED when the domain is indexed again.
+from mksitemap import FITS_IT as INDEXED
+
 def fitpage(F, lang):
     fit, a = F['fit'], F['at30']
     hole, shaft = fit.split('/')
     url, alt = SITE + '/' + path(fit, lang), SITE + '/' + path(fit, 'it' if lang == 'en' else 'en')
     t = L[lang]; en = lang == 'en'
+    indexed = (not en) and slug(fit) in INDEXED
+    head_index = '' if indexed else '  <meta name="robots" content="noindex, follow">\n'
     kind = KIND[lang][a['kind']]
     kindp = {'clearance': 'con gioco', 'transition': 'incerto', 'interference': 'con interferenza'}[a['kind']] if lang == 'it' else kind
     gtxt = lambda g: (f'{num(g, lang, False)} µm ' + ('clearance' if en else 'di gioco')) if g >= 0 else (f'{num(-g, lang, False)} µm ' + ('interference' if en else 'di interferenza'))
@@ -136,10 +144,7 @@ def fitpage(F, lang):
   <title>{title} — Torsio</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="{lang}" href="{url}">
-  <link rel="alternate" hreflang="{'it' if en else 'en'}" href="{alt}">
-  <link rel="alternate" hreflang="x-default" href="{SITE}/{path(fit, 'en')}">
-  <meta property="og:type" content="article">
+{head_index}  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Torsio Engineering">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
