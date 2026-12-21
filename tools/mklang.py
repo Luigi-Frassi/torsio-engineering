@@ -47,6 +47,7 @@ lang => {
   d.querySelectorAll('[data-app]').forEach(a => a.setAttribute('href', 'app.html?' + (a.getAttribute('data-app') === 'demo' ? 'demo=transmission&' : '') + 'lang=' + lang));
   d.querySelectorAll('[data-contact]').forEach(a => a.setAttribute('href', 'https://tally.so/r/Gev5gZ?module=contact&lang=' + lang));
   d.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)));
+  d.querySelectorAll('[data-aria-en]').forEach(el => { if (lang === 'en') el.setAttribute('aria-label', el.getAttribute('data-aria-en')); el.removeAttribute('data-aria-en'); });
   d.documentElement.setAttribute('lang', lang);
   return '<!DOCTYPE html>\n' + d.documentElement.outerHTML + '\n';
 }
