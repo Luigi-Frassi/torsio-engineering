@@ -22,6 +22,7 @@ PAGES = {   # name: (english path, italian path, titles, descriptions)
   'privacy': ('/privacy.html', '/it/privacy.html', {'en': 'Privacy — Torsio Engineering', 'it': 'Privacy — Torsio Engineering'},
               {'en': None, 'it': 'Quali dati usa Torsio Engineering: nessuna registrazione, i calcoli restano nel tuo browser.'}),
 }
+META = {('index', 'it'): 'Torsio è un calcolatore gratuito per il dimensionamento di massima degli organi di macchine, con relazione PDF, per studenti di ingegneria e progettisti.'}   # shorter <meta description> for the search results; og:description keeps the long text
 PAGE_OF = {'index.html': 'index', 'metodo.html': 'metodo', 'novita.html': 'novita', 'privacy.html': 'privacy'}
 
 # in the browser, on the source page with its own scripts switched off: keep one language
@@ -84,7 +85,7 @@ def postprocess(html, name, lang):
     d = descs[lang]
     if d:
         d = d.replace('{N}', cases())
-        html = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + d + m.group(2), html, count=1)
+        html = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + META.get((name, lang), d) + m.group(2), html, count=1)
         html = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + d + m.group(2), html, count=1)
     html = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + titles[lang] + m.group(2), html, count=1)
     html = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', html)

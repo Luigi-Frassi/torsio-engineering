@@ -81,11 +81,16 @@ def fitpage(F, lang):
         title = f'{fit} fit: tolerances, clearance and ISO 286 table'
         desc = (f'{fit} ISO fit ({kind}, {basis}): hole {hole} and shaft {shaft} deviations and the maximum and minimum clearance for every size from 1 to 500 mm. '
                 f'On 30 mm: hole {num(a["ES"], lang)}/{num(a["EI"], lang)} µm, shaft {num(a["es"], lang)}/{num(a["ei"], lang)} µm.')
+        meta = desc
         h1 = f'{fit} fit'
         lead = f'{USE[lang][fit]}. ISO 286 {kind} fit, {basis}. Below: hole and shaft deviations, limits of size and clearance for every diameter range up to 500 mm.'
     else:
         title = f'Accoppiamento {fit}: tolleranze, giochi e tabella ISO 286'
         desc = (f'Accoppiamento ISO {fit} ({kindp}, {basis}): scostamenti del foro {hole} e dell\'albero {shaft}, gioco massimo e minimo per ogni diametro da 1 a 500 mm. '
+                f'Su 30 mm: foro {num(a["ES"], lang)}/{num(a["EI"], lang)} µm, albero {num(a["es"], lang)}/{num(a["ei"], lang)} µm.')
+        # shorter text for the search results (up to 155 characters)
+        span = {'clearance': 'gioco minimo e massimo', 'transition': 'gioco e interferenza massimi', 'interference': 'interferenza minima e massima'}[a['kind']]
+        meta = (f'Accoppiamento ISO {fit} ({kindp}): scostamenti di {hole} e {shaft}, {span} fino a 500 mm. '
                 f'Su 30 mm: foro {num(a["ES"], lang)}/{num(a["EI"], lang)} µm, albero {num(a["es"], lang)}/{num(a["ei"], lang)} µm.')
         h1 = f'Accoppiamento {fit}'
         lead = f'{USE[lang][fit]}. Accoppiamento ISO 286 {kindp}, {basis}. Qui sotto: scostamenti di foro e albero, dimensioni limite e giochi per ogni scaglione di diametro fino a 500 mm.'
@@ -142,7 +147,7 @@ def fitpage(F, lang):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} — Torsio</title>
-  <meta name="description" content="{desc}">
+  <meta name="description" content="{meta}">
   <link rel="canonical" href="{url}">
 {head_index}  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Torsio Engineering">

@@ -91,6 +91,7 @@ GROUPS = {
 TXT = {
  'it': dict(title='Gli errori più comuni negli esercizi di Costruzione di Macchine (e come trovarli)',
    desc='Sviste vere trovate in 16 esercizi rifacendo al calcolatore i miei esercizi svolti di Costruzione di Macchine: reazioni con i bracci sbagliati, coefficienti letti dai diagrammi, conti, formule con la grandezza sbagliata. Cosa cambiano e come accorgersene.',
+   meta='Sviste vere trovate in 16 esercizi svolti di Costruzione di Macchine: bracci sbagliati, coefficienti letti male, conti. Cosa cambiano e come accorgersene.',   # search results snippet, up to 155 characters
    h1='Gli errori più comuni negli esercizi di Costruzione di Macchine',
    lead='Per controllare Torsio ho rifatto al calcolatore i temi d\'esame e gli esercizi che avevo risolto a mano: alberi, ruote dentate, bulloni. Il confronto ha trovato <b>sviste in 16 delle mie soluzioni</b>. Sono gli errori tipici di chi prepara l\'esame, quindi li ho raccolti qui: cosa è successo, quanto cambia il risultato e il controllo che l\'avrebbe evitato.',
    by='Luigi Frassi', pub='Pubblicato il', sumH='In breve',
@@ -110,6 +111,7 @@ TXT = {
    open='Apri il calcolatore', methodlink='Metodo e validazione'),
  'en': dict(title='The most common mistakes in machine design exercises (and how to catch them)',
    desc='Real slips found in 16 exercises by re-solving my machine design exercises with a calculator: reactions with the wrong lever arms, factors read from charts, arithmetic, the wrong quantity in a formula. What they change and how to catch them.',
+   meta='Real slips found in 16 solved machine design exercises: wrong lever arms, misread chart factors, arithmetic. What they change and how to catch them.',   # search results snippet, up to 155 characters
    h1='The most common mistakes in machine design exercises',
    lead='To check Torsio I re-solved with the calculator the exam problems and exercises I had solved by hand: shafts, gears, bolted joints. The comparison found <b>slips in 16 of my own solutions</b>. They are the typical mistakes made while preparing the exam, so here they are: what happened, how much the result changes, and the check that would have caught it.',
    by='Luigi Frassi', pub='Published on', sumH='In short',
@@ -152,7 +154,7 @@ def mkpage(lang):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{d['title']} — Torsio</title>
-  <meta name="description" content="{d['desc']}">
+  <meta name="description" content="{d['meta']}">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="{lang}" href="{url}">
   <link rel="alternate" hreflang="{'it' if en else 'en'}" href="{alt}">
