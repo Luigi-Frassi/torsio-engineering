@@ -103,7 +103,7 @@ def torque_box(lang):   # printable chart made by tools/mktorque.py (samples/tig
 PAGES = [
  # ------------------------------------------------------------ shafts
  dict(key='shafts', mod='shafts', demo='shaftExam',
-  en=dict(path='shaft-calculator/', title='Shaft design calculator: fatigue diameter with Goodman, with report',
+  en=dict(path='shaft-calculator/', title='Shaft design calculator: fatigue diameter (Goodman)',
    short='Shaft design calculator', card='Fatigue diameter, reactions, DXF',
    desc='Free shaft design calculator: bearing reactions, bending and torque diagrams, critical section and minimum diameter for fatigue (Goodman) and yield, with PDF calculation report and DXF profile.',
    meta='Free shaft design calculator: bearing reactions, bending and torque diagrams, minimum diameter for fatigue (Goodman) and yield, with PDF report and DXF.',   # search results snippet, up to 155 characters
@@ -127,7 +127,7 @@ PAGES = [
         ('Can I export the shaft to CAD?','Yes. It proposes a stepped shaft profile with shoulders, keyways and bearing seats that you can edit, and exports it as a DXF drawing with a title block.'),
         ('Can I check an existing shaft instead of designing one?','Yes: step 3 checks a given diameter and returns the safety factors for fatigue and yield, also at several sections at once.'),
         ('Is it free?','Yes, free and without sign-up. Everything runs in your browser.')]),
-  it=dict(path='it/dimensionamento-albero/', title='Dimensionamento albero a fatica online: diametro con Goodman e relazione',
+  it=dict(path='it/dimensionamento-albero/', title='Dimensionamento albero a fatica online (Goodman)',
    short='Dimensionamento alberi', card='Diametro a fatica, reazioni, DXF',
    desc='Calcolatore gratuito per il dimensionamento degli alberi: reazioni dei cuscinetti, diagrammi dei momenti, sezione critica e diametro minimo a fatica (Goodman) e a snervamento, con relazione di calcolo in PDF e profilo DXF.',
    meta='Dimensionamento alberi online, gratis: reazioni dei cuscinetti, diagrammi dei momenti, diametro minimo a fatica (Goodman) e snervamento, con relazione PDF.',   # search results snippet, up to 155 characters
@@ -153,7 +153,7 @@ PAGES = [
         ('È gratuito?','Sì, gratuito e senza registrazione. Tutto gira nel tuo browser.')])),
  # ------------------------------------------------------------ bolts
  dict(key='bolts', mod='bolts', demo='boltsExam', extra=torque_box,
-  en=dict(path='bolted-joint-calculator/', title='Bolted joint calculator: number of bolts, preload and tightening torque',
+  en=dict(path='bolted-joint-calculator/', title='Bolted joint calculator: bolts, preload, torque',
    short='Bolted joint calculator', card='Bolts, preload, tightening torque',
    desc='Free bolted joint calculator: number of bolts for a friction joint or flange coupling, preload, tightening torque with thread and under-head friction, external axial load, joint separation and power screws, with PDF report.',
    meta='Free bolted joint calculator: number of bolts for friction joints and flange couplings, preload, tightening torque and axial load, with PDF report.',   # search results snippet, up to 155 characters
@@ -177,7 +177,7 @@ PAGES = [
         ('Does it handle an external axial load?','Yes: it computes the bolt and member stiffness, how much of the load goes into the bolt, whether the joint opens, and the optimal preload, with the tightening diagram.'),
         ('Can I start from the torque on a flange coupling?','Yes: enter the torque and the bolt circle diameter, it converts them into the force on the bolts and checks how many bolts fit on the circle.'),
         ('Is it free?','Yes, free and without sign-up. Everything runs in your browser.')]),
-  it=dict(path='it/calcolo-bulloni/', title='Dimensionamento e verifica bulloni online: numero di viti, precarico e coppia di serraggio',
+  it=dict(path='it/calcolo-bulloni/', title='Dimensionamento e verifica bulloni online',
    short='Dimensionamento e verifica bulloni', card='Viti, precarico, coppia di serraggio',
    desc='Dimensionamento e verifica dei bulloni online, gratis: numero di viti per giunzioni ad attrito e giunti a flange, precarico, coppia di serraggio, resistenza della vite sull\'area resistente, carico esterno assiale e viti di manovra, con relazione di calcolo in PDF.',
    meta='Dimensionamento e verifica dei bulloni online, gratis: numero di viti, precarico, coppia di serraggio, giunti a flange e carico assiale, con relazione PDF.',   # search results snippet, up to 155 characters
@@ -205,7 +205,7 @@ PAGES = [
         ('È gratuito?','Sì, gratuito e senza registrazione. Tutto gira nel tuo browser.')])),
  # ------------------------------------------------------------ frames
  dict(key='frames', mod='frames', demo='frames',
-  en=dict(path='frame-truss-calculator/', title='Free 2D truss and frame calculator: reactions and N, V, M diagrams (FEM)',
+  en=dict(path='frame-truss-calculator/', title='2D truss and frame calculator: N, V, M diagrams',
    short='2D frame and truss calculator', card='FEM, N/V/M diagrams, sections',
    desc='Draw a 2D truss or frame, add supports and loads and get the reaction forces, N, V, M diagrams and deflection at once (FEM). Free, no sign-up, with the lightest catalogue section (IPE, HEA, tubes) and a PDF calculation report.',
    meta='Draw a 2D truss or frame, add supports and loads and get reactions, N, V, M diagrams and deflection at once (FEM). Free, no sign-up, with PDF report.',   # search results snippet, up to 155 characters
@@ -229,7 +229,7 @@ PAGES = [
         ('Can I use my own section?','The sizing chooses from catalogue families; the material (steel, aluminium or your own E, σs, density) and the safety factors are yours.'),
         ('Can I get the forces on the supports for the bolts?','Yes: each support reaction can be passed, on request, to the bolted joint calculator.'),
         ('Is it free?','Yes, free and without sign-up. Everything runs in your browser.')]),
-  it=dict(path='it/calcolo-telaio-traliccio/', title='Calcolo telai e tralicci online gratis: reazioni vincolari e diagrammi N, T, M',
+  it=dict(path='it/calcolo-telaio-traliccio/', title='Calcolo telai e tralicci online: diagrammi N, T, M',
    short='Calcolo telai e tralicci (FEM)', card='FEM, diagrammi N/T/M, sezioni',
    desc='Disegna il telaio o il traliccio, metti vincoli e carichi e ottieni subito reazioni vincolari, diagrammi N, T, M e deformata (FEM). Gratis, senza registrazione, con la sezione più leggera a catalogo (IPE, HEA, tubi) e la relazione di calcolo in PDF.',
    meta='Disegna il telaio o il traliccio, metti vincoli e carichi e ottieni reazioni vincolari, diagrammi N, T, M e deformata (FEM). Gratis, con relazione PDF.',   # search results snippet, up to 155 characters
@@ -319,7 +319,7 @@ def fits_extra(lang):
 PAGES += [
  # ------------------------------------------------------------ gears
  dict(key='gears', mod='gears', demo='helical50kw',
-  en=dict(path='gear-calculator/', title='Spur and helical gear calculator: module and face width with Hertz and Lewis',
+  en=dict(path='gear-calculator/', title='Spur and helical gear calculator (Hertz, Lewis)',
    short='Gear calculator', card='Module, face width, Hertz, Lewis',
    desc='Free spur and helical gear calculator: module, number of teeth and face width from the Hertz contact pressure, Lewis bending check, best tooth combinations for a ratio and centre distance, maximum power of an existing pair, with PDF calculation report.',
    meta='Free spur and helical gear calculator: module, number of teeth and face width from Hertz contact pressure, Lewis bending check, with PDF report.',   # search results snippet, up to 155 characters
@@ -346,7 +346,7 @@ PAGES += [
         ('Which Lewis factor does it use?','The y of the course chart as a function of the number of teeth (and of the profile shift), digitised; the value used is written in the report.'),
         ('Is it the same as ISO 6336?','No. It is the textbook method (Hertz and Lewis) taught in machine design courses, good for preliminary sizing and for exams. ISO 6336 adds dynamic, load distribution and life factors.'),
         ('Is it free?','Yes, free and without sign-up. Everything runs in your browser.')]),
-  it=dict(path='it/calcolo-ruote-dentate/', title='Calcolo ruote dentate online: modulo e fascia con Hertz e Lewis, denti diritti ed elicoidali',
+  it=dict(path='it/calcolo-ruote-dentate/', title='Calcolo ruote dentate online: modulo e fascia',
    short='Calcolo ruote dentate', card='Modulo, fascia, Hertz, Lewis',
    desc='Calcolatore gratuito di ruote dentate a denti diritti ed elicoidali: modulo, numero di denti e larghezza di fascia dalla pressione di Hertz, verifica a flessione di Lewis, combinazioni di denti per un rapporto e un interasse, potenza massima di una coppia esistente, con relazione di calcolo in PDF.',
    meta='Calcolo ruote dentate a denti diritti ed elicoidali, gratis: modulo, numero di denti e larghezza di fascia con Hertz, verifica di Lewis, relazione PDF.',   # search results snippet, up to 155 characters
@@ -375,7 +375,7 @@ PAGES += [
         ('È gratuito?','Sì, gratuito e senza registrazione. Tutto gira nel tuo browser.')])),
  # ------------------------------------------------------------ fits
  dict(key='fits', mod='fits', demo='bearingFit', extra=fits_extra, exlabel={'en': 'Open the example', 'it': "Apri l'esempio"},
-  en=dict(path='iso-fits-calculator/', title='ISO 286 fits and tolerances calculator: H7/g6, H7/k6, H7/p6 clearance and interference',
+  en=dict(path='iso-fits-calculator/', title='ISO 286 fits calculator: H7/g6, H7/k6, H7/p6',
    short='ISO fits calculator', card='Tolerances, clearance, interference',
    desc='Free ISO 286 fits calculator: hole and shaft deviations, maximum and minimum clearance or interference for H7/g6, H7/h6, H7/k6, H7/p6 and any combination from IT5 to IT11 up to 500 mm, with tables, drawing callout and PDF report.',
    meta='Free ISO 286 fits calculator: hole and shaft deviations, clearance or interference for H7/g6, H7/k6, H7/p6 and any fit from IT5 to IT11 up to 500 mm.',   # search results snippet, up to 155 characters
@@ -399,7 +399,7 @@ PAGES += [
         ('Which fit for a bearing, a gear hub, a sliding pin?','As a first orientation: sliding pins and guides H7/g6 or H7/h6, hubs with a key H7/k6, press fits H7/p6 to H7/s6. For rolling bearings follow the bearing manufacturer\'s tables, because the bearing bore has its own tolerance.'),
         ('Can it calculate the force or pressure of a press fit?','Not in this station: the interference fit can be passed to the shrink fit station D-07, which gives the contact pressure, the transmissible torque and the stresses.'),
         ('Is it free?','Yes, free and without sign-up. Everything runs in your browser.')]),
-  it=dict(path='it/tolleranze-accoppiamenti-iso/', title='Tolleranze e accoppiamenti ISO 286 online: H7/g6, H7/k6, H7/p6, giochi e interferenze',
+  it=dict(path='it/tolleranze-accoppiamenti-iso/', title='Tolleranze e accoppiamenti ISO 286 online',
    short='Tolleranze e accoppiamenti ISO', card='Scostamenti, giochi, interferenze',
    desc='Calcolatore gratuito di tolleranze e accoppiamenti ISO 286: scostamenti di foro e albero, gioco massimo e minimo o interferenza per H7/g6, H7/h6, H7/k6, H7/p6 e qualsiasi combinazione da IT5 a IT11 fino a 500 mm, con tabelle, quota da disegno e relazione in PDF.',
    meta='Calcolo tolleranze e accoppiamenti ISO 286, gratis: scostamenti di foro e albero, gioco o interferenza per H7/g6, H7/k6, H7/p6 e altri, fino a 500 mm.',   # search results snippet, up to 155 characters

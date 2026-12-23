@@ -89,7 +89,7 @@ GROUPS = {
  ]}
 
 TXT = {
- 'it': dict(title='Gli errori più comuni negli esercizi di Costruzione di Macchine (e come trovarli)',
+ 'it': dict(title='Errori comuni negli esercizi di Costruzione di Macchine',
    desc='Sviste vere trovate in 16 esercizi rifacendo al calcolatore i miei esercizi svolti di Costruzione di Macchine: reazioni con i bracci sbagliati, coefficienti letti dai diagrammi, conti, formule con la grandezza sbagliata. Cosa cambiano e come accorgersene.',
    meta='Sviste vere trovate in 16 esercizi svolti di Costruzione di Macchine: bracci sbagliati, coefficienti letti male, conti. Cosa cambiano e come accorgersene.',   # search results snippet, up to 155 characters
    h1='Gli errori più comuni negli esercizi di Costruzione di Macchine',
@@ -109,7 +109,7 @@ TXT = {
    tool='Torsio rifà lo stesso procedimento del corso e scrive una relazione in PDF con ogni formula e i numeri sostituiti. Confrontandola riga per riga con la tua soluzione trovi il primo passaggio in cui i numeri divergono. Gratuito, senza registrazione.',
    method='Come sono stati trovati: i 544 casi di prova del calcolatore, descritti nella pagina del metodo.',
    open='Apri il calcolatore', methodlink='Metodo e validazione'),
- 'en': dict(title='The most common mistakes in machine design exercises (and how to catch them)',
+ 'en': dict(title='Common mistakes in machine design exercises',
    desc='Real slips found in 16 exercises by re-solving my machine design exercises with a calculator: reactions with the wrong lever arms, factors read from charts, arithmetic, the wrong quantity in a formula. What they change and how to catch them.',
    meta='Real slips found in 16 solved machine design exercises: wrong lever arms, misread chart factors, arithmetic. What they change and how to catch them.',   # search results snippet, up to 155 characters
    h1='The most common mistakes in machine design exercises',
